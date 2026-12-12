@@ -116,6 +116,8 @@ footer a{margin:0 2px}
 .tabela-leis tr:nth-child(even) td{background:#f3f6fa}
 .tabela-leis tr{transition:background-color .2s}
 .tabela-leis tr:hover td{background:#fffbe0}
+.tabela-leis tr.lacuna td{color:#777;font-style:italic;background:#f7f7f7}
+.tabela-leis tr.lacuna td.num{font-size:18px;line-height:1;text-align:center;letter-spacing:2px}
 .tabela-leis td.num{width:34%;font-weight:bold;color:var(--link);border-right:1px solid #dde3ea}
 @media (max-width:600px){.tabela-leis td{display:block;width:auto!important;border-right:0!important}.tabela-leis td.num{padding-bottom:0;border-bottom:0}}
 @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -240,6 +242,11 @@ footer a{margin:0 2px}
      fr:"La majorité civile à Costazul commence à 14 (quatorze) ans révolus ; à partir de cet âge, le citoyen est habilité à accomplir tous les actes de la vie civile.",
      zh:"科斯塔苏尔的民事成年年龄为年满14（十四）周岁，公民自该年龄起有权从事一切民事活动。",
      en:"In Costazul, civil majority begins at 14 (fourteen) full years of age, from which point the citizen is entitled to perform all acts of civil life."},
+    {gap:true,
+     pt:"Leis n° 4 a 23 — leis do regime militar, extintas pela Lei n° 25.",
+     fr:"Lois n° 4 à 23 — lois du régime militaire, abolies par la Loi n° 25.",
+     zh:"第4至23号法律——军政府时期的法律，已依第25号法律废除。",
+     en:"Laws No. 4 to 23 — military regime laws, abolished by Law No. 25."},
     {n:24,d:[29,10,2026],
      pt:"Fica determinada a desapropriação pelo Estado de terras improdutivas e abandonadas em Costazul para distribuição gratuita aos cidadãos sem terra.",
      fr:"Est ordonnée l’expropriation par l’État des terres improductives et abandonnées de Costazul, en vue de leur distribution gratuite aux citoyens sans terre.",
@@ -270,6 +277,7 @@ footer a{margin:0 2px}
            fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],
            en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
   function nomeLei(l,x){
+    if(x.gap)return "…";
     var d=x.d[0],m=x.d[1],a=x.d[2];
     if(l==="fr")return "Loi n° "+x.n+" du "+(d===1?"1er":d)+" "+MES.fr[m-1]+" "+a;
     if(l==="en")return "Law No. "+x.n+" of "+MES.en[m-1]+" "+d+", "+a;
@@ -280,7 +288,7 @@ footer a{margin:0 2px}
     var tb=document.querySelector("#tabela-leis tbody");tb.innerHTML="";
     LEIS.forEach(function(x){
       var tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");
-      a.className="num";a.textContent=nomeLei(l,x);b.textContent=x[l]||x.pt;
+      a.className="num";if(x.gap)tr.className="lacuna";a.textContent=nomeLei(l,x);b.textContent=x[l]||x.pt;
       tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);
     });
   }
