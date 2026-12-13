@@ -123,7 +123,8 @@ footer a{margin:0 2px}
 
 /* relações exteriores */
 #relacoes{margin-top:18px}
-#relacoes .barra{padding:0;margin-bottom:0}
+#relacoes .barra,#leis .barra{padding:0;margin-bottom:0}
+#leis .tabela-leis{margin-top:0}
 .retrair{display:flex;align-items:center;justify-content:space-between;width:100%;padding:4px 8px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .retrair i{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #fff;transition:transform .25s ease}
 .retrair[aria-expanded="false"] i{transform:rotate(-90deg)}
@@ -220,8 +221,8 @@ footer a{margin:0 2px}
           <div class="cont"><p class="vaz" data-i18n="reforma">Em reforma...</p></div>
         </section>
         <section id="leis">
-          <h2 class="barra azul" data-i18n="leis">Leis</h2>
-          <table class="tabela-leis" id="tabela-leis"><tbody></tbody></table>
+          <h2 class="barra azul"><button type="button" class="retrair" id="leis-toggle" aria-expanded="false" aria-controls="leis-lista"><span data-i18n="leis">Leis</span><i aria-hidden="true"></i></button></h2>
+          <div class="rel-lista" id="leis-lista"><div><table class="tabela-leis" id="tabela-leis"><tbody></tbody></table></div></div>
         </section>
         <section id="relacoes">
           <h2 class="barra azul"><button type="button" class="retrair" id="rel-toggle" aria-expanded="false" aria-controls="rel-lista"><span data-i18n="rel">Relações Exteriores</span><i aria-hidden="true"></i></button></h2>
@@ -401,10 +402,13 @@ footer a{margin:0 2px}
   function limpa(){
     document.querySelectorAll("main mark").forEach(function(m){var pai=m.parentNode;pai.replaceChild(document.createTextNode(m.textContent),m);pai.normalize();});
   }
-  function abreRel(abrir){var b=document.getElementById("rel-toggle");b.setAttribute("aria-expanded",abrir?"true":"false");document.getElementById("rel-lista").classList.toggle("aberta",abrir);}
-  document.getElementById("rel-toggle").addEventListener("click",function(){abreRel(this.getAttribute("aria-expanded")!=="true");});
-  document.querySelectorAll('a[href="#relacoes"]').forEach(function(a){a.addEventListener("click",function(){abreRel(true);});});
-  if(location.hash==="#relacoes")abreRel(true);
+  function abreSec(id,abrir){var b=document.getElementById(id+"-toggle");b.setAttribute("aria-expanded",abrir?"true":"false");document.getElementById(id+"-lista").classList.toggle("aberta",abrir);}
+  function abreRel(abrir){abreSec("rel",abrir);}
+  [["rel","relacoes"],["leis","leis"]].forEach(function(p){
+    document.getElementById(p[0]+"-toggle").addEventListener("click",function(){abreSec(p[0],this.getAttribute("aria-expanded")!=="true");});
+    document.querySelectorAll('a[href="#'+p[1]+'"]').forEach(function(a){a.addEventListener("click",function(){abreSec(p[0],true);});});
+    if(location.hash==="#"+p[1])abreSec(p[0],true);
+  });
   function buscar(rolar){
     limpa();contagem.textContent="";
     var q=norm(termo.value.trim());
@@ -427,6 +431,7 @@ footer a{margin:0 2px}
     });
     contagem.textContent=total;
     if(document.querySelector("#lista-paises mark"))abreRel(true);
+    if(document.querySelector("#tabela-leis mark"))abreSec("leis",true);
     if(primeira&&rolar)primeira.scrollIntoView({block:"center",behavior:"smooth"});
   }
   termo.addEventListener("input",function(){buscar(true);});
