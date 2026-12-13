@@ -412,7 +412,6 @@ footer a{margin:0 2px}
   [["rel","relacoes"],["leis","leis"]].forEach(function(p){
     document.getElementById(p[0]+"-toggle").addEventListener("click",function(){abreSec(p[0],this.getAttribute("aria-expanded")!=="true");});
     document.querySelectorAll('a[href="#'+p[1]+'"]').forEach(function(a){a.addEventListener("click",function(){abreSec(p[0],true);});});
-    if(location.hash==="#"+p[1])abreSec(p[0],true);
   });
   function buscar(rolar){
     limpa();contagem.textContent="";
