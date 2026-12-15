@@ -213,6 +213,7 @@ footer a{margin:0 2px}
             <li data-i18n="o2">Ministério da Defesa</li>
             <li data-i18n="o3">Ministério da Inovação e Tecnologia</li>
             <li data-i18n="o4">Ministério da Saúde</li>
+            <li data-i18n="o6">Ministério das Relações Exteriores</li>
             <li data-i18n="o5">Serviço de Inteligência de Costazul</li>
           </ul>
         </div>
@@ -244,19 +245,19 @@ footer a{margin:0 2px}
 (function(){
   var T={
     pt:{rel:"Relações Exteriores",todos:"Todos os Países",ult:"Últimas notícias",d4:"27 de novembro de 2026",n4:"Presidente João Antônio critica vice e afirma: 'O Miguel não me escuta'",d5:"1 de dezembro de 2026",n5:"Costazul consolida laços comerciais com a China",d3:"25 de novembro de 2026",n3:"O tupi se torna a mais nova língua oficial do país",d1:"31 de outubro de 2026",d2:"3 de dezembro de 2026",n2:"Satélite COSTASat é previsto para 2027",embreve:"Em breve",n1:"Território de Costazul é invadido por grupo de excursionismo",not:"Notícias",titulo:"Portal de Costazul",gov:"Governo",const:"Constituição",leis:"Leis",pres:"Presidente",vice:"Vice-presidente",orgaos:"Órgãos do Governo",
-        o1:"Banco Popular de Costazul",o2:"Ministério da Defesa",o3:"Ministério da Inovação e Tecnologia",o4:"Ministério da Saúde",o5:"Serviço de Inteligência de Costazul",
+        o1:"Banco Popular de Costazul",o2:"Ministério da Defesa",o3:"Ministério da Inovação e Tecnologia",o4:"Ministério da Saúde",o6:"Ministério das Relações Exteriores",o5:"Serviço de Inteligência de Costazul",
         reforma:"Em reforma...",bandeira:"Bandeira de Costazul",html:"pt-BR"},
     fr:{rel:"Relations extérieures",todos:"Tous les pays",ult:"Dernières nouvelles",d4:"27 novembre 2026",n4:"Le président João Antônio critique son vice-président et affirme : « Miguel ne m’écoute pas »",d5:"1er décembre 2026",n5:"Costazul consolide ses liens commerciaux avec la Chine",d3:"25 novembre 2026",n3:"Le tupi devient la nouvelle langue officielle du pays",d1:"31 octobre 2026",d2:"3 décembre 2026",n2:"Le satellite COSTASat prévu pour 2027",embreve:"Bientôt",n1:"Le territoire de Costazul envahi par un groupe d’excursionnistes",not:"Actualités",titulo:"Portail de Costazul",gov:"Gouvernement",const:"Constitution",leis:"Lois",pres:"Président",vice:"Vice-président",orgaos:"Organes du Gouvernement",
-        o1:"Banque Populaire de Costazul",o2:"Ministère de la Défense",o3:"Ministère de l’Innovation et de la Technologie",o4:"Ministère de la Santé",o5:"Service de Renseignement de Costazul",
+        o1:"Banque Populaire de Costazul",o2:"Ministère de la Défense",o3:"Ministère de l’Innovation et de la Technologie",o4:"Ministère de la Santé",o6:"Ministère des Relations extérieures",o5:"Service de Renseignement de Costazul",
         reforma:"En rénovation...",bandeira:"Drapeau de Costazul",html:"fr"},
     tpw:{rel:"Okara-peguara rekó",todos:"Todos os Países",ult:"Moranduba pysasu",d4:"27/11/2026",n4:"Morubixaba João Antônio o-nhe'eng-aíba o-pytybõ-sara resé: 'Miguel nda-xe-rendub-i'",d5:"1/12/2026",n5:"Reripe o-mo-pyrũ no o-mo-mbareté-eté o-mba'e-me'eng-aba Sina irũmo",d3:"25/11/2026",n3:"Abá-nhe'enga oîepó tetã nhe'eng-eté pyau-eté ramo",d1:"31/10/2026",d2:"3/12/2026",n2:"COSTASat oîkó-ne 2027-pe",embreve:"Koromõ",n1:"Oguatá-ba'e-etá oîke Reripe retãme",not:"Moranduba",titulo:"Reripe Okara",gov:"Morubixabarekó",const:"Tekó Papera",leis:"Tekó",pres:"Morubixaba",vice:"Morubixaba-irũ",orgaos:"Morubixabarekó Porerekoaba",
-        o1:"Reripe Itá-juba-ryru",o2:"Pysyrõ Porerekoaba",o3:"Pyau-monhanga Porerekoaba",o4:"Tekó-katu Porerekoaba",o5:"Reripe Ma'ẽ Porerekoaba",
+        o1:"Reripe Itá-juba-ryru",o2:"Pysyrõ Porerekoaba",o3:"Pyau-monhanga Porerekoaba",o4:"Tekó-katu Porerekoaba",o6:"Okara-peguara rekó Porerekoaba",o5:"Reripe Ma'ẽ Porerekoaba",
         reforma:"Onhemonhang oîkóbo...",bandeira:"Costazul",html:"tpw"},
     zh:{rel:"对外关系",todos:"所有国家",ult:"最新消息",d4:"2026年11月27日",n4:"若昂·安东尼奥总统批评副总统：“米格尔不听我的”",d5:"2026年12月1日",n5:"科斯塔苏尔巩固与中国的贸易关系",d3:"2026年11月25日",n3:"图皮语成为国家最新的官方语言",d1:"2026年10月31日",d2:"2026年12月3日",n2:"COSTASat卫星预计于2027年发射",embreve:"敬请期待",n1:"科斯塔苏尔领土遭徒步旅行团闯入",not:"新闻",titulo:"科斯塔苏尔门户网站",gov:"政府",const:"宪法",leis:"法律",pres:"总统",vice:"副总统",orgaos:"政府机构",
-        o1:"科斯塔苏尔人民银行",o2:"国防部",o3:"创新与科技部",o4:"卫生部",o5:"科斯塔苏尔情报局",
+        o1:"科斯塔苏尔人民银行",o2:"国防部",o3:"创新与科技部",o4:"卫生部",o6:"外交部",o5:"科斯塔苏尔情报局",
         reforma:"修订中……",bandeira:"科斯塔苏尔国旗",html:"zh-CN"},
     en:{rel:"Foreign Relations",todos:"All Countries",ult:"Latest news",d4:"November 27, 2026",n4:"President João Antônio criticizes his vice president: 'Miguel doesn't listen to me'",d5:"December 1, 2026",n5:"Costazul strengthens trade ties with China",d3:"November 25, 2026",n3:"Tupi becomes the country's newest official language",d1:"October 31, 2026",d2:"December 3, 2026",n2:"COSTASat satellite expected for 2027",embreve:"Coming soon",n1:"Costazul territory invaded by hiking group",not:"News",titulo:"Costazul Portal",gov:"Government",const:"Constitution",leis:"Laws",pres:"President",vice:"Vice President",orgaos:"Government Bodies",
-        o1:"People's Bank of Costazul",o2:"Ministry of Defense",o3:"Ministry of Innovation and Technology",o4:"Ministry of Health",o5:"Costazul Intelligence Service",
+        o1:"People's Bank of Costazul",o2:"Ministry of Defense",o3:"Ministry of Innovation and Technology",o4:"Ministry of Health",o6:"Ministry of Foreign Affairs",o5:"Costazul Intelligence Service",
         reforma:"Under revision...",bandeira:"Flag of Costazul",html:"en"}
   };
 
