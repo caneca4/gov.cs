@@ -79,7 +79,7 @@ section{scroll-margin-top:16px}
 @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}30%{box-shadow:0 0 0 8px rgba(242,194,48,.7)}}
 
 /* três colunas */
-.tres{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:32px;margin-top:56px;align-items:stretch}
+.tres{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:32px;margin-top:56px;align-items:stretch}
 .tres section{display:flex;flex-direction:column}
 .tres .titulo-sec{margin-bottom:18px}
 .icone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 20px;text-align:center;background:#f4f5f7;border:1px solid var(--linha)}
@@ -234,14 +234,6 @@ footer p.largura{margin:0 auto;padding-top:26px;padding-bottom:30px;text-align:c
     </div>
   </section>
   <div class="tres">
-    <section id="constituicao">
-      <h2 class="titulo-sec" data-i18n="const">Constituição</h2>
-      <div class="icone"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h17l7 7v27H13z" fill="#fff"/><path d="M30 7v7h7" fill="none" stroke="#1b4d8f" stroke-width="2"/><path d="M18 21h14M18 26.5h14M18 32h9" stroke="#1b4d8f" stroke-width="2.4" stroke-linecap="round"/></svg></span><p class="vaz" data-i18n="reforma">Em reforma...</p></div>
-    </section>
-    <section id="contato">
-      <h2 class="titulo-sec" data-i18n="contato">Contato</h2>
-      <div class="icone"><a href="mailto:gov.costazul@outlook.com" aria-label="E-mail"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="13" width="30" height="22" rx="2.5" fill="#fff"/><path d="M10.5 15.5L24 26l13.5-10.5" fill="none" stroke="#1b4d8f" stroke-width="2.6" stroke-linejoin="round"/></svg></a><p><b>E-MAIL</b><a href="mailto:gov.costazul@outlook.com">gov.costazul@outlook.com</a></p></div>
-    </section>
     <section id="governo">
       <h2 class="titulo-sec" data-i18n="gov">Governo</h2>
       <div class="cont">
@@ -259,6 +251,14 @@ footer p.largura{margin:0 auto;padding-top:26px;padding-bottom:30px;text-align:c
           <li data-i18n="o5">Serviço de Inteligência de Costazul</li>
         </ul>
       </div>
+    </section>
+    <section id="constituicao">
+      <h2 class="titulo-sec" data-i18n="const">Constituição</h2>
+      <div class="icone"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h17l7 7v27H13z" fill="#fff"/><path d="M30 7v7h7" fill="none" stroke="#1b4d8f" stroke-width="2"/><path d="M18 21h14M18 26.5h14M18 32h9" stroke="#1b4d8f" stroke-width="2.4" stroke-linecap="round"/></svg></span><p class="vaz" data-i18n="reforma">Em reforma...</p></div>
+    </section>
+    <section id="contato">
+      <h2 class="titulo-sec" data-i18n="contato">Contato</h2>
+      <div class="icone"><a href="mailto:gov.costazul@outlook.com" aria-label="E-mail"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="13" width="30" height="22" rx="2.5" fill="#fff"/><path d="M10.5 15.5L24 26l13.5-10.5" fill="none" stroke="#1b4d8f" stroke-width="2.6" stroke-linejoin="round"/></svg></a><p><b>E-MAIL</b><a href="mailto:gov.costazul@outlook.com">gov.costazul@outlook.com</a></p></div>
     </section>
   </div>
   <section id="leis">
