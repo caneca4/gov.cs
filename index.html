@@ -77,13 +77,14 @@ section{scroll-margin-top:16px}
 .cartoes .titulo{margin-top:4px;font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--texto)}
 .cartoes .noticia:hover .titulo{color:var(--azul);text-decoration:underline}
 .cartoes .noticia.oculta{display:none}
+.cartoes{overflow:hidden}
 .paginas{display:flex;justify-content:center;margin-top:28px}
 .paginas[hidden]{display:none}
-.barra{display:inline-flex;align-items:center;gap:13px;padding:7px 15px;background:#ce0b1b}
+.barra{display:inline-flex;align-items:center;gap:13px;padding:7px 15px}
 .barra button{width:10px;height:10px;padding:0;border:0;border-radius:5px;background:#a9a9a9;cursor:pointer;transition:width .35s cubic-bezier(.22,.61,.36,1),background-color .35s}
-.barra button:hover{background:#d6d6d6}
+.barra button:hover{background:#8f8f8f}
 .barra button[aria-current="true"]{width:34px;background:#e22f1a;cursor:default}
-.barra button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.barra button:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
 .noticia.destaque{animation:pulso 1.4s ease}
 @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}30%{box-shadow:0 0 0 8px rgba(242,194,48,.7)}}
 
@@ -161,6 +162,8 @@ footer .links a{font-size:17px;color:#333;text-decoration:none}
 footer .links a:hover{color:var(--azul);text-decoration:underline}
 footer p.largura{margin:0 auto;padding-top:26px;padding-bottom:30px;text-align:center;font-size:15px;color:#555}
 
+@keyframes sai-esq{to{opacity:0;transform:translateX(-60px)}}@keyframes sai-dir{to{opacity:0;transform:translateX(60px)}}
+@keyframes entra-dir{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}@keyframes entra-esq{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .noticia{animation:surgir .6s cubic-bezier(.22,.61,.36,1) both}
 
@@ -460,17 +463,27 @@ footer p.largura{margin:0 auto;padding-top:26px;padding-bottom:30px;text-align:c
   }
   var POR=4,PAG=0;
   function cartoes(){return Array.prototype.slice.call(document.querySelectorAll(".cartoes .noticia"));}
-  function pagina(i){
-    var cs=cartoes(),n=Math.ceil(cs.length/POR),g=document.querySelector(".cartoes");if(i!==PAG)g.style.minHeight=Math.max(g.offsetHeight,parseFloat(g.style.minHeight)||0)+"px";PAG=Math.max(0,Math.min(i,n-1));
-    cs.forEach(function(c,k){
-      var v=Math.floor(k/POR)===PAG;c.classList.toggle("oculta",!v);
-      if(v){c.style.animation="none";void c.offsetWidth;c.style.animation="";c.style.animationDelay=(k%POR*.07)+"s";}
-    });
+  var TRAVA=false;
+  function pagina(i,animar){
+    var cs=cartoes(),n=Math.ceil(cs.length/POR),g=document.querySelector(".cartoes");
+    i=Math.max(0,Math.min(i,n-1));
+    if(i!==PAG)g.style.minHeight=Math.max(g.offsetHeight,parseFloat(g.style.minHeight)||0)+"px";
+    var dir=i>PAG?"esq":"dir",ent=i>PAG?"dir":"esq",ant=PAG;PAG=i;
     document.querySelectorAll("#barra button").forEach(function(b,k){b.setAttribute("aria-current",k===PAG?"true":"false");});
+    function mostra(){
+      cs.forEach(function(c,k){
+        var v=Math.floor(k/POR)===PAG;c.classList.toggle("oculta",!v);c.style.animation="none";
+        if(v){void c.offsetWidth;c.style.animation=animar?"entra-"+ent+" .5s cubic-bezier(.22,.61,.36,1) "+(k%POR*.06)+"s both":"";if(!animar)c.style.animationDelay=(k%POR*.07)+"s";}
+      });
+    }
+    if(!animar||matchMedia("(prefers-reduced-motion: reduce)").matches){animar=false;mostra();return;}
+    TRAVA=true;var vis=cs.filter(function(c,k){return Math.floor(k/POR)===ant;});
+    vis.forEach(function(c,k){c.style.animation="none";void c.offsetWidth;c.style.animation="sai-"+dir+" .28s cubic-bezier(.55,0,.75,.4) "+(k*.04)+"s forwards";});
+    setTimeout(function(){mostra();setTimeout(function(){TRAVA=false;},300);},280+vis.length*40);
   }
   (function(){
     var n=Math.ceil(cartoes().length/POR),barra=document.getElementById("barra");
-    for(var k=0;k<n;k++){(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",String(k+1));b.addEventListener("click",function(){if(k!==PAG)pagina(k);});barra.appendChild(b);})(k);}
+    for(var k=0;k<n;k++){(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",String(k+1));b.addEventListener("click",function(){if(k!==PAG&&!TRAVA)pagina(k,true);});barra.appendChild(b);})(k);}
     barra.parentNode.hidden=n<2;pagina(0);
     window.addEventListener("resize",function(){var g=document.querySelector(".cartoes"),p=PAG;g.style.minHeight="";if(p){pagina(0);pagina(p);}});
   })();
